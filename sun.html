@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لعبة الطاقة الشمسية - التكنولوجيا الخضراء</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom,#87ceeb,#e0f7ff);
+    font-family:Arial;
+}
+
+.scene{
+    position:relative;
+    width:1000px;
+    height:600px;
+}
+
+/* ☀️ الشمس */
+.sun{
+    position:absolute;
+    top:30px;
+    left:60px;
+    width:140px;
+    cursor:pointer;
+}
+
+/* 🔆 الأشعة */
+.ray{
+    position:absolute;
+    width:240px;
+    height:420px;
+    top:80px;
+    left:120px;
+    background:rgba(255, 223, 0, 0.25);
+    transform:rotate(20deg);
+    opacity:0;
+    filter:blur(18px);
+}
+
+/* 🔆 اللوح الشمسي */
+.panel{
+    position:absolute;
+    bottom:210px;
+    left:300px;
+    width:260px;
+    cursor:pointer;
+}
+
+/* 🔋 البطارية */
+.battery-box{
+    position:absolute;
+    right:170px;
+    bottom:210px;
+    width:90px;
+    height:170px;
+    border:4px solid #333;
+    border-radius:10px;
+    background:#fff;
+    overflow:hidden;
+}
+
+.battery-box::before{
+    content:"";
+    position:absolute;
+    top:-12px;
+    left:28px;
+    width:30px;
+    height:12px;
+    background:#333;
+    border-radius:4px;
+}
+
+/* الشحن */
+.charge{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:0%;
+    background:linear-gradient(to top,#00c853,#7CFC00);
+    transition:0.2s;
+}
+
+/* 🏠 البيت */
+.house{
+    position:absolute;
+    right:20px;
+    bottom:110px;
+    width:190px;
+    transition:0.6s;
+}
+
+/* ✨ تأثير تشغيل البيت */
+.house.active{
+    filter: brightness(1.5) drop-shadow(0 0 25px #ffe66d);
+    transform: scale(1.05);
+}
+
+/* رسالة */
+.hint{
+    position:absolute;
+    top:10px;
+    width:100%;
+    text-align:center;
+    font-size:18px;
+    color:#333;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <div class="hint" id="hint">
+        👈 اضغطي على الشمس لبدء توليد الطاقة
+    </div>
+
+    <!-- ☀️ الشمس -->
+    <img class="sun"
+    src="https://png.pngtree.com/png-clipart/20230315/ourmid/pngtree-sun-cartoon-cute-doodle-png-image_6646859.png"
+    onclick="startSun()">
+
+    <!-- 🔆 الأشعة -->
+    <div class="ray" id="ray"></div>
+
+    <!-- 🔆 اللوح -->
+    <img class="panel"
+    src="https://png.pngtree.com/png-clipart/20250426/original/pngtree-solar-panels-blue-energy-sustainable-technology-source-png-image_20801886.png"
+    onclick="startPanel()">
+
+    <!-- 🔋 البطارية -->
+    <div class="battery-box">
+        <div class="charge" id="charge"></div>
+    </div>
+
+    <!-- 🏠 البيت -->
+    <img class="house"
+    id="house"
+    src="https://img.pikbest.com/origin/09/30/58/66apIkbEsTMEC.png!sw800">
+
+</div>
+
+<script>
+
+let step = 0;
+
+/* ☀️ الشمس */
+function startSun(){
+
+    document.getElementById("ray").style.opacity = "1";
+
+    document.getElementById("hint").innerText =
+    "☀️ الطاقة بدأت تتولد... اضغطي على اللوح الشمسي";
+
+    step = 1;
+}
+
+/* 🔆 اللوح */
+function startPanel(){
+
+    if(step < 1){
+        alert("ابدئي بالشمس أولاً ☀️");
+        return;
+    }
+
+    document.getElementById("hint").innerText =
+    "⚡ جاري تحويل الطاقة إلى كهرباء...";
+
+    chargeBattery();
+}
+
+/* 🔋 شحن البطارية */
+function chargeBattery(){
+
+    let level = 0;
+
+    let interval = setInterval(()=>{
+
+        level += 5;
+        document.getElementById("charge").style.height = level + "%";
+
+        if(level >= 100){
+            clearInterval(interval);
+            openHouse();
+        }
+
+    },120);
+}
+
+/* 🏠 تشغيل البيت */
+function openHouse(){
+
+    document.getElementById("hint").innerText =
+    "🏠 الطاقة وصلت للبيت!";
+
+    document.getElementById("house").classList.add("active");
+
+    setTimeout(()=>{
+        document.getElementById("hint").innerText =
+        "🌱 مبروك! أنت استخدمت الطاقة الشمسية النظيفة";
+    },2000);
+}
+
+</script>
+
+</body>
+</html>
